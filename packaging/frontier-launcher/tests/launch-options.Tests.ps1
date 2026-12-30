@@ -3477,12 +3477,13 @@ try {
         Assert-Equal 'default' $o.Values['ui_half']
     }
 
-    Test-Case 'Radeon 8 GB profile uses 1080p FSR and the 8 GB console target' {
+    Test-Case 'Radeon 8 GB profile keeps PS5 Pro people textures within a 7 GB VRAM budget' {
         . (Get-TestFunction $launch 'Read-PresetSnapshot')
         $radeon = Read-PresetSnapshot (Join-Path $LauncherRoot 'bin/presets/launcher/Radeon 8 GB.ini')
         foreach ($expected in @(
             'launcher._console = s',
             'launcher.resolution = 1920x1080',
+            'launcher.stream_budget = 3000',
             'launcher.streamline = off',
             'launcher.stream_pool_12g = off',
             'resolution = 1920x1080',
@@ -3491,7 +3492,14 @@ try {
             'upscaler_mode = quality',
             'frame_generation = 2x',
             'frame_generator = fsr',
-            'reflex = off'
+            'reflex = off',
+            'vram_limit = 80',
+            'texture_quality = high',
+            'texture_streaming_quality = high',
+            'ped_max_texture_quality = ultra',
+            'ped_prop_max_texture_quality = ultra',
+            'vehicle_max_texture_quality = high',
+            'weapon_max_texture_quality = high'
         )) {
             Assert-Equal $true ($radeon.Lines -ccontains $expected)
         }

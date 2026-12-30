@@ -4,7 +4,7 @@ The v0.6.0 universal package includes `larp-launcher.exe` and `launcher.cmd`. Se
 
 The first start builds `cache-v06\`. **F10** opens the Quick Side Panel. **Shift+F10** opens the Classic Menu. Auto input accepts keyboard, mouse and controller together and updates the on-screen icons as you switch devices (#66).
 
-For an 8 GB Radeon at 1080p, `radeon-8gb.cmd` applies the Radeon profile: Series S memory/detail settings, FSR Quality, and 2x FSR Frame Generation. The standard GPU-memory auto-pick remains Series S unless you choose the Radeon profile.
+For an 8 GB Radeon at 1080p, `radeon-8gb.cmd` applies the Radeon profile: Series S targeting, PS5 Pro-style Ultra people/people-prop textures with other texture tiers at High, FSR Quality, 2x FSR Frame Generation, a 3,000 MB streaming budget, and an 80% managed VRAM cap (about 6.4 GiB on an 8 GiB card). The cap does not include every Windows or driver allocation. The standard GPU-memory auto-pick remains Series S unless you choose the Radeon profile.
 
 ## Optional input shortcuts
 
